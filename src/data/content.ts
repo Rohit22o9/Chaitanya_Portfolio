@@ -1,0 +1,261 @@
+export interface ReelItem {
+  id: string;
+  number: string;
+  title: string;
+  category: string;
+  description: string;
+  src: string;
+  durationLabel: string;
+  aspect: 'portrait' | 'landscape';
+  highlights: string[];
+}
+
+export interface ServiceItem {
+  number: string;
+  title: string;
+  description: string;
+  tag: string;
+}
+
+export interface AdvantageItem {
+  number: string;
+  title: string;
+  cardLabel: string;
+  description: string;
+}
+
+export interface ProcessStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface FaqItem {
+  number: string;
+  question: string;
+  answer: string;
+}
+
+export interface PlanItem {
+  name: string;
+  badge?: string;
+  tagline: string;
+  delivery: string;
+  features: string[];
+  ctaText: string;
+  highlighted?: boolean;
+}
+
+export const REELS_DATA: ReelItem[] = [
+  {
+    id: 'ai-commercials',
+    number: '01',
+    title: 'AI Commercials',
+    category: 'Cinematic Brand Film',
+    description:
+      'Full-scale cinematic brand commercials crafted with AI direction, hyper-real lighting, and editorial pacing.',
+    src: './media/ai-commercials.mp4',
+    durationLabel: 'Commercial Cut',
+    aspect: 'portrait',
+    highlights: ['4K AI Direction', 'Brand Storytelling', 'Sound Design'],
+  },
+  {
+    id: 'ai-commercial-reel',
+    number: '02',
+    title: 'AI Commercial Reels',
+    category: 'High-Impact Short-Form Ad',
+    description:
+      'Scroll-stopping commercial reels engineered for social feeds, product launches, and paid ad conversion.',
+    src: './media/ai-commercial-reel.mp4',
+    durationLabel: 'Ad Reel',
+    aspect: 'portrait',
+    highlights: ['Hook-First Pacing', 'Product Consistency', 'Ad Ready'],
+  },
+  {
+    id: 'ai-creative-reels',
+    number: '03',
+    title: 'AI Creative Reels',
+    category: 'Trend-Driven Visual Story',
+    description:
+      'Imaginative, surreal, and trend-driven visual storytelling that keeps your brand unforgettable.',
+    src: './media/ai-creative-reels.mp4',
+    durationLabel: 'Creative Reel',
+    aspect: 'portrait',
+    highlights: ['Viral Aesthetics', 'Dynamic Transitions', 'Zero Studio Needed'],
+  },
+];
+
+export const SERVICES_DATA: ServiceItem[] = [
+  {
+    number: '01',
+    title: 'AI Commercials',
+    description:
+      'Cinematic brand films crafted to captivate audiences and elevate brand perception.',
+    tag: 'Brand Films',
+  },
+  {
+    number: '02',
+    title: 'AI Product Shoots',
+    description:
+      'Premium product visuals that highlight every detail and make your products stand out.',
+    tag: 'Luxury Stills',
+  },
+  {
+    number: '03',
+    title: 'AI Commercial Reels',
+    description:
+      'High-impact, cinematic short-form ads designed to capture attention and drive engagement.',
+    tag: 'Performance Ads',
+  },
+  {
+    number: '04',
+    title: 'AI Creative Reels',
+    description:
+      'Trend-driven, visually engaging content that keeps your brand relevant and memorable.',
+    tag: 'Social Growth',
+  },
+];
+
+export const ADVANTAGES_DATA: AdvantageItem[] = [
+  {
+    number: '01',
+    title: 'Creative Without Limits',
+    cardLabel: 'Creative Freedom',
+    description:
+      'Unconventional concepts and imaginative visuals that take your brand beyond traditional production.',
+  },
+  {
+    number: '02',
+    title: 'Premium by Design',
+    cardLabel: 'Premium Quality',
+    description:
+      'Every frame is crafted with attention to detail, aesthetics and brand identity.',
+  },
+  {
+    number: '03',
+    title: 'Faster Production',
+    cardLabel: 'Faster Production',
+    description:
+      'Create high-quality campaigns in days, without the delays of conventional production.',
+  },
+  {
+    number: '04',
+    title: 'Cost-Effective Creativity',
+    cardLabel: 'Cost-Effective Solutions',
+    description:
+      'Experience premium-quality visual production without the traditional studio and production costs.',
+  },
+];
+
+export const PROCESS_DATA: ProcessStep[] = [
+  {
+    number: '01',
+    title: 'Discover & Understand',
+    description:
+      'We understand your brand, audience, goals and creative vision before getting started.',
+  },
+  {
+    number: '02',
+    title: 'Concept & Create',
+    description:
+      'Our creative team develops concepts, visual directions and AI-powered production tailored to your brand.',
+  },
+  {
+    number: '03',
+    title: 'Refine & Perfect',
+    description:
+      'We fine-tune every detail, ensuring the final visuals align with your brand identity and expectations.',
+  },
+  {
+    number: '04',
+    title: 'Deliver & Elevate',
+    description:
+      'Receive polished, ready-to-publish content designed to make your brand stand out.',
+  },
+];
+
+export const PLANS_DATA: PlanItem[] = [
+  {
+    name: 'Free Sample Concept',
+    tagline: 'Test our studio quality with zero risk before committing.',
+    delivery: 'Delivered in 48–72 Hours',
+    features: [
+      'Custom AI visual concept for your product',
+      'Exact logo & packaging preservation',
+      'Studio-grade lighting & art direction',
+      'No physical shipping required',
+    ],
+    ctaText: 'Get a Free Sample',
+  },
+  {
+    name: 'Campaign & Reels Pack',
+    badge: 'Most Popular',
+    tagline: 'Built for brands launching products and scaling paid social.',
+    delivery: 'Delivered in 4–6 Days',
+    features: [
+      'Cinematic AI Commercial Reels (9:16 & 16:9)',
+      'Luxury AI Product Shoot stills',
+      'Hook variations for ad testing',
+      'Dedicated revisions & color grading',
+    ],
+    ctaText: 'Start Your Project',
+    highlighted: true,
+  },
+  {
+    name: 'Full Brand Production',
+    tagline: 'End-to-end AI commercial films and ongoing monthly content.',
+    delivery: 'Priority Turnaround',
+    features: [
+      'Flagship AI Commercial brand film',
+      'Monthly AI Creative & Commercial Reels',
+      'Custom sound design & editorial cut',
+      'Creative direction & strategy calls',
+    ],
+    ctaText: 'Book Discovery Call',
+  },
+];
+
+export const FAQ_DATA: FaqItem[] = [
+  {
+    number: '01',
+    question: 'Do I need a physical studio for an AI product shoot?',
+    answer:
+      'Not at all! We create studio-quality product visuals using AI, eliminating the need for traditional studios, expensive equipment and elaborate setups.',
+  },
+  {
+    number: '02',
+    question: 'Do I need to send my physical product?',
+    answer:
+      'In most cases, no. High-quality product photographs and references are usually enough to get started. Physical samples may be required for certain complex projects.',
+  },
+  {
+    number: '03',
+    question: 'Can you create a commercial without an actual video shoot?',
+    answer:
+      'Yes! We use AI-powered production techniques, creative direction and professional editing to transform concepts and product images into cinematic advertisements.',
+  },
+  {
+    number: '04',
+    question: 'Will the AI-generated visuals actually look like my product?',
+    answer:
+      "Our goal is to maintain your product's original identity, including its shape, packaging, colours, logo and important details. We use product references and careful refinement to achieve visual consistency.",
+  },
+  {
+    number: '05',
+    question: 'Will my brand logo and packaging remain accurate?',
+    answer:
+      'We take special care to preserve brand identity. We also review important packaging and logo details during production to minimise AI-generated inconsistencies.',
+  },
+  {
+    number: '06',
+    question: 'Is AI product photography more affordable than traditional photography?',
+    answer:
+      'AI-powered production can significantly reduce traditional studio, location and production expenses while offering greater creative flexibility.',
+  },
+  {
+    number: '07',
+    question: 'Can I request changes after seeing the first draft?',
+    answer:
+      'Yes! We provide revisions according to your selected package to ensure the final output meets the agreed creative direction.',
+  },
+];

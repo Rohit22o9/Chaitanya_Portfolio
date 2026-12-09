@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+
+# Duplicate raw media in root (served from public/media/)
+/ai comercials.mp4
+/ai commercial reel.mp4
+/AI Creative Reels.mp4
+/Logo.jpeg
+/new logo.png
