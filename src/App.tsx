@@ -13,6 +13,7 @@ import { ProductShootsSection } from './components/ProductShootsSection';
 import { ProjectModal } from './components/ProjectModal';
 import { ReelsShowcase } from './components/ReelsShowcase';
 import { ServicesSection } from './components/ServicesSection';
+import { SmoothScroll } from './components/SmoothScroll';
 
 export function App() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -25,6 +26,7 @@ export function App() {
 
   return (
     <div className="relative min-h-screen bg-[#040404] text-[#fefefe] selection:bg-[#D4AF37]/30">
+      <SmoothScroll />
       <IntroLoader />
       <CursorTracer />
       <AmbientBackground />

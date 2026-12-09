@@ -127,9 +127,23 @@ export function CursorTracer() {
     window.addEventListener('resize', resize);
 
     let rafId = 0;
+    let wasDirty = false;
     const render = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
       const pts = trailRef.current;
+      const rings = ringsRef.current;
+      const sparks = sparksRef.current;
+
+      if (pts.length === 0 && rings.length === 0 && sparks.length === 0) {
+        if (wasDirty) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          wasDirty = false;
+        }
+        rafId = requestAnimationFrame(render);
+        return;
+      }
+
+      wasDirty = true;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       for (let i = pts.length - 1; i >= 0; i--) {
         pts[i].age += 1;
@@ -158,7 +172,6 @@ export function CursorTracer() {
       }
 
       // Render expanding gold click rings
-      const rings = ringsRef.current;
       for (let i = rings.length - 1; i >= 0; i--) {
         const r = rings[i];
         r.age += 1;
@@ -175,7 +188,6 @@ export function CursorTracer() {
       }
 
       // Render radial click sparks
-      const sparks = sparksRef.current;
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
         s.x += s.vx;

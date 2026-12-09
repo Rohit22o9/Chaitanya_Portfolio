@@ -19,7 +19,6 @@
 html {
   background-color: #040404;
   color: #fefefe;
-  scroll-behavior: smooth;
   overflow-x: clip;
 }
 

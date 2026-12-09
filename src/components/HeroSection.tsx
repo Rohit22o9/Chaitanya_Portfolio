@@ -26,7 +26,9 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
   const scrollYProgress = useMotionValue(0);
 
   useEffect(() => {
+    let ticking = false;
     const updateScroll = () => {
+      ticking = false;
       if (window.innerWidth < 768) {
         scrollYProgress.set(0);
         return;
@@ -43,11 +45,18 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
       scrollYProgress.set(progress);
     };
 
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateScroll);
+      }
+    };
+
     updateScroll();
-    window.addEventListener('scroll', updateScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', updateScroll);
     return () => {
-      window.removeEventListener('scroll', updateScroll);
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', updateScroll);
     };
   }, [scrollYProgress]);
@@ -106,11 +115,12 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
         >
           <video
             src="./media/ai-commercials.mp4"
+            poster="./media/ai-commercials-poster.jpg"
             autoPlay
             loop
             muted
             playsInline
-            className="w-full h-full object-cover blur-[2px]"
+            className="w-full h-full object-cover opacity-75"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#040404] via-black/40 to-[#040404]" />
         </motion.div>
