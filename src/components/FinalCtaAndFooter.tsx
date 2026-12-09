@@ -34,8 +34,17 @@ export function FinalCtaAndFooter({ onOpenModal }: FinalCtaAndFooterProps) {
             transition={{ duration: 0.7 }}
             className="relative rounded-[2.25rem] overflow-hidden border border-[#D4AF37]/35 bg-gradient-to-b from-[#1f1606]/75 via-[#070a12]/90 to-[#040404] p-8 sm:p-16 text-center shadow-2xl"
           >
-            {/* Ambient radial glow inside CTA card */}
-            <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[540px] h-[280px] rounded-full bg-[#D4AF37]/20 blur-[110px] pointer-events-none" />
+            {/* Ambient breathing radial glow + sweeping light beam inside CTA card */}
+            <motion.div
+              animate={{ scale: [1, 1.15, 1], opacity: [0.5, 0.85, 0.5] }}
+              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute -top-32 left-1/2 -translate-x-1/2 w-[540px] h-[280px] rounded-full bg-[#D4AF37]/20 blur-[110px] pointer-events-none"
+            />
+            <motion.div
+              animate={{ x: ['-120%', '220%'] }}
+              transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', repeatDelay: 2 }}
+              className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#D4AF37]/10 to-transparent skew-x-12 pointer-events-none"
+            />
 
             <div className="relative z-10 max-w-2xl mx-auto">
               <p className="text-xs font-semibold tracking-[0.26em] uppercase text-[#D4AF37] mb-4">

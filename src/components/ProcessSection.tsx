@@ -57,13 +57,27 @@ export function ProcessSection() {
                     isLeft ? 'md:justify-start' : 'md:justify-end'
                   }`}
                 >
-                  {/* Center Node Dot */}
-                  <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#040404] border border-[#D4AF37]/60 items-center justify-center z-10 shadow-[0_0_20px_rgba(212, 175, 55,0.3)]">
-                    <span className="text-xs font-bold text-[#D4AF37]">{step.number}</span>
-                  </div>
+                  {/* Center Node Dot with Pulsing Gold Halo */}
+                  <motion.div
+                    initial={{ scale: 0.7, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true, amount: 0.5 }}
+                    transition={{ duration: 0.45, delay: idx * 0.1 }}
+                    className="hidden md:flex absolute left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-[#040404] border border-[#D4AF37]/70 items-center justify-center z-10 shadow-[0_0_24px_rgba(212,175,55,0.4)]"
+                  >
+                    <span className="absolute inset-0 rounded-full border border-[#D4AF37]/40 animate-ping" />
+                    <span className="text-xs font-bold text-[#D4AF37] relative z-10">{step.number}</span>
+                  </motion.div>
 
                   {/* Step Card */}
-                  <div className={`w-full md:w-[45%] ${isLeft ? 'md:pr-4' : 'md:pl-4'}`}>
+                  <motion.div
+                    initial={{ opacity: 0, x: isLeft ? -28 : 28 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.35 }}
+                    transition={{ duration: 0.55, delay: idx * 0.1 }}
+                    whileHover={{ y: -4 }}
+                    className={`w-full md:w-[45%] ${isLeft ? 'md:pr-4' : 'md:pl-4'}`}
+                  >
                     <div className="rounded-3xl glass-panel glass-panel-hover p-6 sm:p-8">
                       <div className="flex items-center gap-3 mb-3 md:hidden">
                         <span className="px-2.5 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-xs font-bold text-[#D4AF37]">
@@ -77,7 +91,7 @@ export function ProcessSection() {
                         {step.description}
                       </p>
                     </div>
-                  </div>
+                  </motion.div>
                 </motion.div>
               );
             })}

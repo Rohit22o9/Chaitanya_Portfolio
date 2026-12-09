@@ -7,6 +7,23 @@ interface TrailPoint {
   age: number;
 }
 
+interface ClickSpark {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  age: number;
+  maxAge: number;
+  size: number;
+}
+
+interface ClickRing {
+  x: number;
+  y: number;
+  age: number;
+  maxAge: number;
+}
+
 export function CursorTracer() {
   const [enabled, setEnabled] = useState(false);
   const [cursorMode, setCursorMode] = useState<'default' | 'pointer' | 'watch'>('default');
@@ -26,6 +43,8 @@ export function CursorTracer() {
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const trailRef = useRef<TrailPoint[]>([]);
+  const sparksRef = useRef<ClickSpark[]>([]);
+  const ringsRef = useRef<ClickRing[]>([]);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(pointer: fine)');
@@ -57,7 +76,24 @@ export function CursorTracer() {
       }
     };
 
-    const handleMouseDown = () => setIsMouseDown(true);
+    const handleMouseDown = (e: MouseEvent) => {
+      setIsMouseDown(true);
+      // Spawn expanding gold shockwave ring + 10 radial sparks on click
+      ringsRef.current.push({ x: e.clientX, y: e.clientY, age: 0, maxAge: 26 });
+      for (let i = 0; i < 10; i++) {
+        const angle = (Math.PI * 2 * i) / 10 + (Math.random() - 0.5) * 0.4;
+        const speed = 2.2 + Math.random() * 2.8;
+        sparksRef.current.push({
+          x: e.clientX,
+          y: e.clientY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          age: 0,
+          maxAge: 22 + Math.random() * 10,
+          size: 1.5 + Math.random() * 1.5,
+        });
+      }
+    };
     const handleMouseUp = () => setIsMouseDown(false);
     const handleMouseLeave = () => setIsVisible(false);
 
@@ -119,6 +155,43 @@ export function CursorTracer() {
           ctx.shadowBlur = 10;
           ctx.stroke();
         }
+      }
+
+      // Render expanding gold click rings
+      const rings = ringsRef.current;
+      for (let i = rings.length - 1; i >= 0; i--) {
+        const r = rings[i];
+        r.age += 1;
+        if (r.age >= r.maxAge) {
+          rings.splice(i, 1);
+          continue;
+        }
+        const t = r.age / r.maxAge;
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 8 + t * 34, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(245, 196, 81, ${(1 - t) * 0.7})`;
+        ctx.lineWidth = 1.5 * (1 - t);
+        ctx.stroke();
+      }
+
+      // Render radial click sparks
+      const sparks = sparksRef.current;
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.93;
+        s.vy *= 0.93;
+        s.age += 1;
+        if (s.age >= s.maxAge) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        const t = s.age / s.maxAge;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size * (1 - t * 0.5), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(253, 230, 138, ${(1 - t) * 0.9})`;
+        ctx.fill();
       }
 
       rafId = requestAnimationFrame(render);

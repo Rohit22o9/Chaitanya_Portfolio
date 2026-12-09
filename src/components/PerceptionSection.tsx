@@ -24,10 +24,36 @@ export function PerceptionSection() {
             <h2 className="font-[var(--font-display)] text-3xl sm:text-5xl font-bold text-gradient-platinum tracking-tight leading-[1.1] mb-5">
               We don&apos;t just create visuals. We create perception.
             </h2>
-            <p className="text-base text-zinc-400 leading-relaxed mb-8">
+            <p className="text-base text-zinc-400 leading-relaxed mb-6">
               We combine creative storytelling, advanced AI technology and strategic thinking to
               transform how people see your brand.
             </p>
+
+            {/* Animated Studio Metrics Strip */}
+            <div className="grid grid-cols-3 gap-3 mb-7">
+              {[
+                { value: '48–72h', label: 'Fast Delivery' },
+                { value: '100%', label: 'Brand Fidelity' },
+                { value: '4K AI', label: 'Studio Quality' },
+              ].map((stat, sIdx) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 14, scale: 0.94 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.45, delay: 0.1 + sIdx * 0.08 }}
+                  whileHover={{ y: -3 }}
+                  className="rounded-2xl glass-panel p-3.5 text-center border-white/10 hover:border-[#D4AF37]/45 transition-colors"
+                >
+                  <div className="font-[var(--font-display)] text-lg sm:text-xl font-bold text-gradient-gold">
+                    {stat.value}
+                  </div>
+                  <div className="text-[10px] uppercase tracking-wider text-zinc-400 mt-0.5">
+                    {stat.label}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
 
             <div className="space-y-4">
               {ADVANTAGES_DATA.map((item, idx) => (
