@@ -247,8 +247,8 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
                     className="block relative aspect-[9/14] rounded-[1.35rem] overflow-hidden bg-black"
                   >
                     <video
-                      src="./media/ai-commercials.mp4"
-                      poster="./media/ai-commercials-poster.jpg"
+                      src="./media/ai-commercial-reel.mp4"
+                      poster="./media/ai-commercial-reel-poster.jpg"
                       autoPlay
                       loop
                       muted
@@ -298,8 +298,8 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
               <div className="rounded-2xl glass-panel p-2.5 border-white/15 shadow-2xl -rotate-3">
                 <div className="relative aspect-[9/13] rounded-xl overflow-hidden bg-black">
                   <video
-                    src="./media/ai-commercial-reel.mp4"
-                    poster="./media/ai-commercial-reel-poster.jpg"
+                    src="./media/ai-commercials.mp4"
+                    poster="./media/ai-commercials-poster.jpg"
                     autoPlay
                     loop
                     muted
