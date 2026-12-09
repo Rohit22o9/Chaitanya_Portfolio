@@ -283,14 +283,14 @@ export function ReelsShowcase() {
                 </button>
               </div>
 
-              <div className="relative rounded-2xl overflow-hidden bg-black max-h-[70vh] flex items-center justify-center">
+              <div className="relative rounded-2xl overflow-hidden bg-black max-h-[65vh] sm:max-h-[70vh] flex items-center justify-center">
                 <video
                   src={activeReel.src}
                   poster={activeReel.poster}
                   controls
                   autoPlay
                   playsInline
-                  className="max-h-[70vh] w-auto mx-auto rounded-xl"
+                  className="max-h-[65vh] sm:max-h-[70vh] w-full sm:w-auto mx-auto rounded-xl"
                 />
               </div>
 

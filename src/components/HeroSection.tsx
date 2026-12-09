@@ -27,6 +27,10 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
 
   useEffect(() => {
     const updateScroll = () => {
+      if (window.innerWidth < 768) {
+        scrollYProgress.set(0);
+        return;
+      }
       const el = containerRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
@@ -92,9 +96,9 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
   };
 
   return (
-    <section id="home" ref={containerRef} className="relative h-[250vh] z-10">
-      {/* Pinned Sticky Viewport */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-center px-4 sm:px-6">
+    <section id="home" ref={containerRef} className="relative min-h-[100svh] md:h-[250vh] z-10">
+      {/* Pinned Sticky Viewport on Desktop, Natural Flow on Mobile */}
+      <div className="relative md:sticky md:top-0 min-h-[100svh] md:h-screen w-full overflow-hidden flex flex-col justify-center pt-24 pb-12 md:py-0 px-4 sm:px-6">
         {/* Scroll-Reactive Darkened Video Backdrop */}
         <motion.div
           style={{ opacity: bgVideoOpacity, scale: bgVideoScale }}
@@ -212,19 +216,19 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
               </motion.p>
             </div>
 
-            {/* Right 3D Cursor-Reactive Reel Frame */}
+            {/* Right 3D Cursor-Reactive Reel Frame (visible on mobile & desktop) */}
             <motion.div
               initial={{ opacity: 0, scale: 0.92, y: 24 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="hidden sm:flex lg:col-span-5 justify-center"
+              className="flex lg:col-span-5 justify-center"
             >
               <div
                 ref={previewRef}
                 onMouseMove={handlePreviewMouseMove}
                 onMouseLeave={handlePreviewMouseLeave}
                 data-cursor="watch"
-                className="relative w-full max-w-[310px] lg:max-w-[340px]"
+                className="relative w-full max-w-[270px] sm:max-w-[310px] lg:max-w-[340px]"
               >
                 <motion.div
                   animate={{ opacity: [0.55, 0.9, 0.55], scale: [0.98, 1.02, 0.98] }}
@@ -287,10 +291,10 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
           </div>
         </motion.div>
 
-        {/* ACT 2: Scroll-Choreographed Mid Overlay (Balanced 3-column layout) */}
+        {/* ACT 2: Scroll-Choreographed Mid Overlay (Desktop/Tablet) */}
         <motion.div
           style={{ opacity: act2Opacity, scale: act2Scale }}
-          className="absolute inset-0 flex items-center justify-center px-4 sm:px-6 pointer-events-none z-10"
+          className="hidden md:flex absolute inset-0 items-center justify-center px-4 sm:px-6 pointer-events-none z-10"
         >
           <div className="mx-auto max-w-6xl w-full grid lg:grid-cols-12 gap-6 items-center">
             {/* Left Floating Reel Preview */}
@@ -369,10 +373,10 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
           </div>
         </motion.div>
 
-        {/* ACT 3: Scroll-Choreographed Portal Into Reels (Full-width balanced cards) */}
+        {/* ACT 3: Scroll-Choreographed Portal Into Reels (Desktop/Tablet) */}
         <motion.div
           style={{ opacity: act3Opacity, scale: act3Scale }}
-          className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex flex-col items-center justify-center text-center px-4 sm:px-6 pointer-events-none z-10"
+          className="hidden md:flex absolute inset-x-0 top-1/2 -translate-y-1/2 flex-col items-center justify-center text-center px-4 sm:px-6 pointer-events-none z-10"
         >
           <div className="mx-auto max-w-6xl w-full">
             <div className="grid lg:grid-cols-12 gap-6 items-center mb-10">
@@ -437,13 +441,13 @@ export function HeroSection({ onOpenModal }: HeroSectionProps) {
           </div>
         </motion.div>
 
-        {/* Bottom Scroll Cue */}
+        {/* Bottom Scroll Cue (Desktop/Tablet) */}
         <motion.a
           href="#work"
           style={{ opacity: act1Opacity }}
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-1.5 text-[11px] uppercase tracking-[0.25em] text-zinc-400 hover:text-white transition-colors"
+          className="hidden md:flex absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex-col items-center gap-1.5 text-[11px] uppercase tracking-[0.25em] text-zinc-400 hover:text-white transition-colors"
         >
           <span>Scroll to Explore</span>
           <ChevronDown className="w-4 h-4 text-[#D4AF37]" />

@@ -43,7 +43,7 @@ export function Navbar({ onOpenModal }: NavbarProps) {
             <img
               src="./media/logo.png"
               alt="ASCENDRA AI STUDIO"
-              className="h-14 sm:h-16 md:h-[68px] w-auto object-contain scale-[1.08] origin-left transition-transform duration-300 group-hover:scale-[1.12]"
+              className="h-11 sm:h-16 md:h-[68px] max-w-[180px] sm:max-w-none w-auto object-contain sm:scale-[1.08] origin-left transition-transform duration-300 group-hover:scale-[1.12]"
             />
           </a>
 

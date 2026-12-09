@@ -30,7 +30,7 @@ export function PerceptionSection() {
             </p>
 
             {/* Animated Studio Metrics Strip */}
-            <div className="grid grid-cols-3 gap-3 mb-7">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-7">
               {[
                 { value: '48–72h', label: 'Fast Delivery' },
                 { value: '100%', label: 'Brand Fidelity' },
@@ -43,12 +43,12 @@ export function PerceptionSection() {
                   viewport={{ once: true, amount: 0.4 }}
                   transition={{ duration: 0.45, delay: 0.1 + sIdx * 0.08 }}
                   whileHover={{ y: -3 }}
-                  className="rounded-2xl glass-panel p-3.5 text-center border-white/10 hover:border-[#D4AF37]/45 transition-colors"
+                  className="rounded-2xl glass-panel p-2.5 sm:p-3.5 text-center border-white/10 hover:border-[#D4AF37]/45 transition-colors"
                 >
-                  <div className="font-[var(--font-display)] text-lg sm:text-xl font-bold text-gradient-gold">
+                  <div className="font-[var(--font-display)] text-base sm:text-xl font-bold text-gradient-gold whitespace-nowrap">
                     {stat.value}
                   </div>
-                  <div className="text-[10px] uppercase tracking-wider text-zinc-400 mt-0.5">
+                  <div className="text-[9px] sm:text-[10px] uppercase tracking-wider text-zinc-400 mt-0.5">
                     {stat.label}
                   </div>
                 </motion.div>
