@@ -14,6 +14,7 @@ import { ProjectModal } from './components/ProjectModal';
 import { ReelsShowcase } from './components/ReelsShowcase';
 import { ServicesSection } from './components/ServicesSection';
 import { SmoothScroll } from './components/SmoothScroll';
+import { TestimonialsSection } from './components/TestimonialsSection';
 
 export function App() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -36,10 +37,11 @@ export function App() {
         <HeroSection onOpenModal={openModal} />
         <ReelsShowcase />
         <ProductShootsSection />
-        <ServicesSection />
+        <ServicesSection onSelectService={openModal} />
         <PerceptionSection />
         <ProcessSection />
         <PlansSection onSelectPlan={openModal} />
+        <TestimonialsSection />
         <FaqSection />
         <FinalCtaAndFooter onOpenModal={openModal} />
       </main>

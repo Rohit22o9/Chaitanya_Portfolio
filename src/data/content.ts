@@ -25,6 +25,17 @@ export interface ServiceItem {
   title: string;
   description: string;
   tag: string;
+  deliverables: string[];
+}
+
+export interface TestimonialItem {
+  id: string;
+  name: string;
+  role: string;
+  company: string;
+  serviceUsed: string;
+  quote: string;
+  metric: string;
 }
 
 export interface AdvantageItem {
@@ -105,6 +116,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     description:
       'Cinematic brand films crafted to captivate audiences and elevate brand perception.',
     tag: 'Brand Films',
+    deliverables: ['4K AI Direction', 'Sound Design', 'Editorial Cut'],
   },
   {
     number: '02',
@@ -112,6 +124,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     description:
       'Premium product visuals that highlight every detail and make your products stand out.',
     tag: 'Luxury Stills',
+    deliverables: ['Exact Packaging', 'Studio Lighting', 'No Shipping'],
   },
   {
     number: '03',
@@ -119,6 +132,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     description:
       'High-impact, cinematic short-form ads designed to capture attention and drive engagement.',
     tag: 'Performance Ads',
+    deliverables: ['Hook-First Pacing', '9:16 & 16:9', 'Ad Ready'],
   },
   {
     number: '04',
@@ -126,6 +140,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     description:
       'Trend-driven, visually engaging content that keeps your brand relevant and memorable.',
     tag: 'Social Growth',
+    deliverables: ['Viral Aesthetics', 'Dynamic Motion', '48–72h Turnaround'],
   },
 ];
 
@@ -309,5 +324,48 @@ export const PRODUCT_SHOOTS_DATA: ProductShootItem[] = [
     description:
       'Frozen mid-air water splash, citrus slices, and botanicals — studio-grade action without a wet set.',
     src: './media/shoot-splash.jpeg',
+  },
+];
+
+export const TESTIMONIALS_DATA: TestimonialItem[] = [
+  {
+    id: 'melange-parfum',
+    name: 'Aarav Mehta',
+    role: 'Founder',
+    company: 'Mélange Parfum',
+    serviceUsed: 'AI Product Shoots',
+    quote:
+      'We needed luxury campaign visuals without flying products to a studio. Every single bottle curve, frosted glass texture, and label stayed 100% accurate — delivered in 3 days.',
+    metric: '4× Faster Launch',
+  },
+  {
+    id: 'velora-skincare',
+    name: 'Neha Kapoor',
+    role: 'Head of Brand',
+    company: 'Velora Botanicals',
+    serviceUsed: 'AI Commercial Reels',
+    quote:
+      'Our AI commercial reels outperformed our traditional studio shoot by a wide margin. The pacing, lighting, and storytelling immediately elevated how customers perceive our brand.',
+    metric: '3.2× Ad Engagement',
+  },
+  {
+    id: 'kinetix-gear',
+    name: 'Rohan Deshmukh',
+    role: 'Co-Founder',
+    company: 'Kinetix Athletics',
+    serviceUsed: 'AI Commercials',
+    quote:
+      'What normally takes weeks of crew, location scouting, and post-production was delivered in days at a fraction of the budget — and it looks like a global flagship film.',
+    metric: '70% Cost Saved',
+  },
+  {
+    id: 'solis-elixir',
+    name: 'Simran Verma',
+    role: 'Creative Lead',
+    company: 'Solis Elixir',
+    serviceUsed: 'AI Creative Reels',
+    quote:
+      'Ascendra understands both aesthetics and conversion. Their creative reels gave our Instagram feed a cohesive, high-fashion look that consistently stops the scroll.',
+    metric: 'Delivered in 48h',
   },
 ];
