@@ -11,6 +11,15 @@ export interface ReelItem {
   highlights: string[];
 }
 
+export interface ProductShootItem {
+  id: string;
+  number: string;
+  title: string;
+  style: string;
+  description: string;
+  src: string;
+}
+
 export interface ServiceItem {
   number: string;
   title: string;
@@ -261,5 +270,44 @@ export const FAQ_DATA: FaqItem[] = [
     question: 'Can I request changes after seeing the first draft?',
     answer:
       'Yes! We provide revisions according to your selected package to ensure the final output meets the agreed creative direction.',
+  },
+];
+
+export const PRODUCT_SHOOTS_DATA: ProductShootItem[] = [
+  {
+    id: 'botanical-noir',
+    number: '01',
+    title: 'Mélange Parfum — Botanical Noir',
+    style: 'Warm Amber & Wood',
+    description:
+      'Moody studio lighting with sculpted wood, cacao, and fresh botanicals — zero physical set required.',
+    src: './media/shoot-botanical.jpeg',
+  },
+  {
+    id: 'obsidian-marble',
+    number: '02',
+    title: 'Mélange Parfum — Obsidian Marble',
+    style: 'Minimalist Luxury',
+    description:
+      'Rim-lit frosted glass resting on dark veined marble, preserving exact bottle silhouette and typography.',
+    src: './media/shoot-marble.jpeg',
+  },
+  {
+    id: 'aquatic-packaging',
+    number: '03',
+    title: 'Mélange Aquatic — Editorial & Box',
+    style: 'Brand & Packaging Fidelity',
+    description:
+      'Dramatic golden sunbeam highlighting both the bottle and original retail packaging with crisp logo accuracy.',
+    src: './media/shoot-packaging.jpeg',
+  },
+  {
+    id: 'high-speed-splash',
+    number: '04',
+    title: 'Mélange Parfum — Kinetic Splash',
+    style: 'High-Speed Action',
+    description:
+      'Frozen mid-air water splash, citrus slices, and botanicals — studio-grade action without a wet set.',
+    src: './media/shoot-splash.jpeg',
   },
 ];

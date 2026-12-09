@@ -9,6 +9,7 @@ import { Navbar } from './components/Navbar';
 import { PerceptionSection } from './components/PerceptionSection';
 import { PlansSection } from './components/PlansSection';
 import { ProcessSection } from './components/ProcessSection';
+import { ProductShootsSection } from './components/ProductShootsSection';
 import { ProjectModal } from './components/ProjectModal';
 import { ReelsShowcase } from './components/ReelsShowcase';
 import { ServicesSection } from './components/ServicesSection';
@@ -32,6 +33,7 @@ export function App() {
       <main>
         <HeroSection onOpenModal={openModal} />
         <ReelsShowcase />
+        <ProductShootsSection />
         <ServicesSection />
         <PerceptionSection />
         <ProcessSection />
