@@ -32,6 +32,7 @@ export function SpotlightTiltCard({
   const spotlightBg = useMotionTemplate`radial-gradient(380px circle at ${mouseX}px ${mouseY}px, rgba(212, 175, 55, 0.16), transparent 75%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (window.matchMedia('(pointer: coarse)').matches) return;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
     const x = e.clientX - rect.left;

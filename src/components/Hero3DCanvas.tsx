@@ -63,8 +63,9 @@ export function Hero3DCanvas({ scrollProgress }: Hero3DCanvasProps) {
     const outerDiamond = createOctahedron(185);
     const innerDiamond = createOctahedron(110);
 
-    // 3D Tunnel / Starfield Particles that fly past the camera on scroll
-    const particles: Vec3[] = Array.from({ length: 110 }, () => {
+    // 3D Tunnel / Starfield Particles (fewer on mobile for 60fps scroll)
+    const particleCount = window.innerWidth < 768 ? 45 : 110;
+    const particles: Vec3[] = Array.from({ length: particleCount }, () => {
       const radius = 140 + Math.random() * 320;
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
@@ -101,8 +102,21 @@ export function Hero3DCanvas({ scrollProgress }: Hero3DCanvasProps) {
 
     let time = 0;
     let rafId = 0;
+    let isInView = true;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isInView = entry.isIntersecting;
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(canvas);
 
     const render = () => {
+      if (!isInView) {
+        rafId = requestAnimationFrame(render);
+        return;
+      }
       time += 0.0055;
       currentMouseX += (targetMouseX - currentMouseX) * 0.06;
       currentMouseY += (targetMouseY - currentMouseY) * 0.06;
@@ -196,6 +210,7 @@ export function Hero3DCanvas({ scrollProgress }: Hero3DCanvasProps) {
     rafId = requestAnimationFrame(render);
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);

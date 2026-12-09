@@ -64,12 +64,11 @@ function ReelCard({
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 42, rotateX: 12, scale: 0.95 }}
-      whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.7, delay: index * 0.14, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0, y: 28, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.55, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
       whileHover={{ y: -8 }}
-      style={{ transformPerspective: 1000 }}
       className="group relative flex flex-col rounded-3xl glass-panel glass-panel-hover p-3 sm:p-4 overflow-hidden"
     >
       {/* Animated Gold Shimmer Sweep on Hover */}

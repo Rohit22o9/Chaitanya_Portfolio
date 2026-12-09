@@ -27,6 +27,8 @@ body {
   background-color: #040404;
   font-family: var(--font-sans);
   overflow-x: clip;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 
 .custom-cursor-active,
@@ -54,10 +56,16 @@ body {
 
 /* Glassmorphism & gradient utilities */
 .glass-panel {
-  background: linear-gradient(145deg, rgba(28, 28, 28, 0.55) 0%, rgba(10, 12, 18, 0.75) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: linear-gradient(145deg, rgba(24, 24, 28, 0.86) 0%, rgba(10, 12, 18, 0.92) 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 768px) {
+  .glass-panel {
+    background: linear-gradient(145deg, rgba(28, 28, 28, 0.55) 0%, rgba(10, 12, 18, 0.75) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
 }
 
 .glass-panel-hover {

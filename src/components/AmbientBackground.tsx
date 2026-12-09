@@ -42,7 +42,16 @@ export function AmbientBackground() {
           }}
         />
 
-        {/* Breathing royal blue glow top-center */}
+        {/* Lightweight static radial glow for mobile (zero GPU blur cost) */}
+        <div
+          className="md:hidden absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 55%)',
+          }}
+        />
+
+        {/* Breathing champagne-gold glow top-center (desktop only) */}
         <motion.div
           animate={{
             scale: [1, 1.12, 1],
@@ -53,14 +62,14 @@ export function AmbientBackground() {
             repeat: Infinity,
             ease: 'easeInOut',
           }}
-          className="absolute -top-40 left-1/2 -translate-x-1/2 w-[780px] h-[480px] rounded-full blur-[130px]"
+          className="hidden md:block absolute -top-40 left-1/2 -translate-x-1/2 w-[780px] h-[480px] rounded-full blur-[130px]"
           style={{
             background:
               'radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, rgba(69, 45, 10, 0.35) 50%, transparent 80%)',
           }}
         />
 
-        {/* Secondary deep sapphire glow bottom-right */}
+        {/* Secondary deep amber glow bottom-right (desktop only) */}
         <motion.div
           animate={{
             scale: [1, 1.15, 1],
@@ -72,7 +81,7 @@ export function AmbientBackground() {
             ease: 'easeInOut',
             delay: 2,
           }}
-          className="absolute bottom-[-180px] right-[-120px] w-[620px] h-[620px] rounded-full blur-[140px]"
+          className="hidden md:block absolute bottom-[-180px] right-[-120px] w-[620px] h-[620px] rounded-full blur-[140px]"
           style={{
             background:
               'radial-gradient(circle, rgba(180, 83, 9, 0.2) 0%, rgba(45, 28, 8, 0.25) 60%, transparent 80%)',
