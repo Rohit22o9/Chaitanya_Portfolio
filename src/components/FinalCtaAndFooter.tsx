@@ -15,10 +15,30 @@ const QUICK_LINKS = [
 ];
 
 const SOCIAL_LINKS = [
-  { label: 'Instagram', href: '#contact', icon: Instagram },
-  { label: 'WhatsApp', href: '#contact', icon: MessageCircle },
-  { label: 'Email', href: 'mailto:hello@ascendraaistudio.com', icon: Mail },
-  { label: 'LinkedIn', href: '#contact', icon: Linkedin },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/ascendracreative?cnvx=cm5sY3g0amI4MnZh',
+    icon: Instagram,
+    external: true,
+  },
+  {
+    label: 'WhatsApp',
+    href: 'https://wa.me/917666601251?text=Hi%20ASCENDRA%20AI%20STUDIO%2C%20I%27d%20like%20to%20discuss%20a%20project!',
+    icon: MessageCircle,
+    external: true,
+  },
+  {
+    label: 'Email',
+    href: 'mailto:hello@ascendraaistudio.com',
+    icon: Mail,
+    external: false,
+  },
+  {
+    label: 'LinkedIn',
+    href: '#contact',
+    icon: Linkedin,
+    external: false,
+  },
 ];
 
 export function FinalCtaAndFooter({ onOpenModal }: FinalCtaAndFooterProps) {
@@ -142,6 +162,8 @@ export function FinalCtaAndFooter({ onOpenModal }: FinalCtaAndFooterProps) {
                     <a
                       key={social.label}
                       href={social.href}
+                      target={social.external ? '_blank' : undefined}
+                      rel={social.external ? 'noopener noreferrer' : undefined}
                       onClick={(e) => {
                         if (social.href === '#contact') {
                           e.preventDefault();

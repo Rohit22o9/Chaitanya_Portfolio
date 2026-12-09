@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, Send, Sparkles, X } from 'lucide-react';
+import { CheckCircle2, MessageCircle, Send, Sparkles, X } from 'lucide-react';
 import { FormEvent, useEffect, useState } from 'react';
 
 interface ProjectModalProps {
@@ -164,6 +164,20 @@ export function ProjectModal({ isOpen, initialPreset, onClose }: ProjectModalPro
                     <Send className="w-4 h-4" />
                     Submit Request
                   </motion.button>
+
+                  <a
+                    href={`https://wa.me/917666601251?text=${encodeURIComponent(
+                      `Hi ASCENDRA AI STUDIO! I'm interested in ${service}${
+                        brandName ? ` for ${brandName}` : ''
+                      }.${notes ? ` Details: ${notes}` : ''}`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#D4AF37]/45 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4 text-[#D4AF37]" />
+                    Or Send Directly on WhatsApp (+91 76666 01251)
+                  </a>
                 </form>
               </>
             )}
