@@ -79,6 +79,7 @@ function ReelCard({
         <video
           ref={videoRef}
           src={reel.src}
+          poster={reel.poster}
           loop
           muted={isMuted}
           playsInline
@@ -281,6 +282,7 @@ export function ReelsShowcase() {
               <div className="relative rounded-2xl overflow-hidden bg-black max-h-[70vh] flex items-center justify-center">
                 <video
                   src={activeReel.src}
+                  poster={activeReel.poster}
                   controls
                   autoPlay
                   playsInline

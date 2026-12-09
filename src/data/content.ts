@@ -5,6 +5,7 @@ export interface ReelItem {
   category: string;
   description: string;
   src: string;
+  poster: string;
   durationLabel: string;
   aspect: 'portrait' | 'landscape';
   highlights: string[];
@@ -55,6 +56,7 @@ export const REELS_DATA: ReelItem[] = [
     description:
       'Full-scale cinematic brand commercials crafted with AI direction, hyper-real lighting, and editorial pacing.',
     src: './media/ai-commercials.mp4',
+    poster: './media/ai-commercials-poster.jpg',
     durationLabel: 'Commercial Cut',
     aspect: 'portrait',
     highlights: ['4K AI Direction', 'Brand Storytelling', 'Sound Design'],
@@ -67,6 +69,7 @@ export const REELS_DATA: ReelItem[] = [
     description:
       'Scroll-stopping commercial reels engineered for social feeds, product launches, and paid ad conversion.',
     src: './media/ai-commercial-reel.mp4',
+    poster: './media/ai-commercial-reel-poster.jpg',
     durationLabel: 'Ad Reel',
     aspect: 'portrait',
     highlights: ['Hook-First Pacing', 'Product Consistency', 'Ad Ready'],
@@ -79,6 +82,7 @@ export const REELS_DATA: ReelItem[] = [
     description:
       'Imaginative, surreal, and trend-driven visual storytelling that keeps your brand unforgettable.',
     src: './media/ai-creative-reels.mp4',
+    poster: './media/ai-creative-reels-poster.jpg',
     durationLabel: 'Creative Reel',
     aspect: 'portrait',
     highlights: ['Viral Aesthetics', 'Dynamic Transitions', 'Zero Studio Needed'],
