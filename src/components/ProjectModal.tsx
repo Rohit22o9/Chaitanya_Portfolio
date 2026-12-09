@@ -136,7 +136,7 @@ export function ProjectModal({ isOpen, initialPreset, onClose }: ProjectModalPro
                       <option value="Free Sample Concept">Free Sample Concept</option>
                       <option value="Campaign & Reels Pack">Campaign & Reels Pack</option>
                       <option value="Full Brand Production">Full Brand Production</option>
-                      <option value="AI Commercials">AI Commercials</option>
+                      <option value="AI Cinematic Commercials">AI Cinematic Commercials</option>
                       <option value="AI Product Shoots">AI Product Shoots</option>
                       <option value="General Inquiry">General Inquiry</option>
                     </select>

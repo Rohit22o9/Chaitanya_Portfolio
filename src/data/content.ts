@@ -112,7 +112,7 @@ export const REELS_DATA: ReelItem[] = [
 export const SERVICES_DATA: ServiceItem[] = [
   {
     number: '01',
-    title: 'AI Commercials',
+    title: 'AI Cinematic Commercials',
     description:
       'Cinematic brand films crafted to captivate audiences and elevate brand perception.',
     tag: 'Brand Films',
