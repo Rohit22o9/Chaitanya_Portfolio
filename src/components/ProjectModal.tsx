@@ -134,8 +134,9 @@ export function ProjectModal({ isOpen, initialPreset, onClose }: ProjectModalPro
                       className="w-full px-4 py-3 rounded-xl bg-[#0e1118] border border-white/10 focus:border-[#D4AF37] focus:outline-none text-sm text-white"
                     >
                       <option value="Free Sample Concept">Free Sample Concept</option>
-                      <option value="Campaign & Reels Pack">Campaign & Reels Pack</option>
-                      <option value="Full Brand Production">Full Brand Production</option>
+                      <option value="STARTER PLAN">STARTER PLAN (₹5,999 / MONTH)</option>
+                      <option value="GROWTH PLAN">GROWTH PLAN (₹14,999 / MONTH)</option>
+                      <option value="ELITE PLAN">ELITE PLAN (₹23,999 / MONTH)</option>
                       <option value="AI Cinematic Commercials">AI Cinematic Commercials</option>
                       <option value="AI Product Shoots">AI Product Shoots</option>
                       <option value="General Inquiry">General Inquiry</option>

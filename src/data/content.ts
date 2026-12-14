@@ -60,9 +60,13 @@ export interface FaqItem {
 export interface PlanItem {
   name: string;
   badge?: string;
-  tagline: string;
-  delivery: string;
+  price: string;
+  period: string;
+  headline: string;
+  subtitle: string;
   features: string[];
+  footnote: string;
+  footerNote: string;
   ctaText: string;
   highlighted?: boolean;
 }
@@ -97,7 +101,7 @@ export const REELS_DATA: ReelItem[] = [
   {
     id: 'ai-creative-reels',
     number: '03',
-    title: 'AI Creative Reels',
+    title: 'AI Creative Reels — Vol. 1',
     category: 'Trend-Driven Visual Story',
     description:
       'Imaginative, surreal, and trend-driven visual storytelling that keeps your brand unforgettable.',
@@ -106,6 +110,19 @@ export const REELS_DATA: ReelItem[] = [
     durationLabel: 'Creative Reel',
     aspect: 'portrait',
     highlights: ['Viral Aesthetics', 'Dynamic Transitions', 'Zero Studio Needed'],
+  },
+  {
+    id: 'ai-creative-reels-2',
+    number: '04',
+    title: 'AI Creative Reels — Vol. 2',
+    category: 'Trend-Driven Visual Story',
+    description:
+      'Dynamic AI-directed creative reel blending bold visual transitions and luxury brand aesthetics.',
+    src: './media/ai-creative-reel-2.mp4',
+    poster: './media/ai-creative-reel-2-poster.jpg',
+    durationLabel: 'Creative Reel 2',
+    aspect: 'portrait',
+    highlights: ['AI Direction', 'Scroll-Stopping Motion', 'Zero Studio Needed'],
   },
 ];
 
@@ -204,42 +221,73 @@ export const PROCESS_DATA: ProcessStep[] = [
 
 export const PLANS_DATA: PlanItem[] = [
   {
-    name: 'Free Sample Concept',
-    tagline: 'Test our studio quality with zero risk before committing.',
-    delivery: 'Delivered in 48–72 Hours',
+    name: 'STARTER PLAN',
+    price: '₹5,999',
+    period: '/ MONTH',
+    headline: 'Make Your First Impression Count.',
+    subtitle: 'Your Digital Foundation',
     features: [
-      'Custom AI visual concept for your product',
-      'Exact logo & packaging preservation',
-      'Studio-grade lighting & art direction',
-      'No physical shipping required',
+      'ReelCraft – 4 professionally edited Reels',
+      'Visual Identity – 4 premium static/carousel creatives',
+      'Daily Stories – 8 engaging Instagram Stories',
+      'Profile Makeover – Instagram profile optimisation',
+      'Caption Studio – Captions and hashtag strategy',
+      'Content Blueprint – Monthly content calendar',
     ],
-    ctaText: 'Get a Free Sample',
+    footnote: 'Instagram exclusive · No physical shoot · No monthly performance report',
+    footerNote: 'Perfect for brands building their digital presence.',
+    ctaText: 'Choose Starter Plan',
   },
   {
-    name: 'Campaign & Reels Pack',
-    badge: 'Most Popular',
-    tagline: 'Built for brands launching products and scaling paid social.',
-    delivery: 'Delivered in 4–6 Days',
+    name: 'GROWTH PLAN',
+    badge: 'MOST POPULAR',
+    price: '₹14,999',
+    period: '/ MONTH',
+    headline: 'Turn Attention Into Brand Recognition.',
+    subtitle: "Your Brand's Creative Evolution",
     features: [
-      'Cinematic AI Commercial Reels (9:16 & 16:9)',
-      'Luxury AI Product Shoot stills',
-      'Hook variations for ad testing',
-      'Dedicated revisions & color grading',
+      'ReelCraft Pro – 8 professionally edited Reels',
+      'Creative Canvas – 6 premium static/carousel creatives',
+      'StoryFlow – 12 engaging Instagram Stories',
+      'Cinematic Ad Film – 1 premium commercial video',
+      'Creative Direction – Unique concepts and content strategy',
+      'ScriptLab – Reel concepts and scripting',
+      'Visual Grading – Professional colour correction and grading',
+      'Caption Studio – Captions and hashtag strategy',
+      'Smart Scheduling – Content planning and publishing',
+      'Community Connect – Basic engagement management',
+      'Performance Review – Monthly content performance review',
     ],
-    ctaText: 'Start Your Project',
+    footnote:
+      'No physical shoot · Commercial video production using client-provided footage/assets or an agreed production method.',
+    footerNote: 'Perfect for brands ready to stand out and grow.',
+    ctaText: 'Choose Growth Plan',
     highlighted: true,
   },
   {
-    name: 'Full Brand Production',
-    tagline: 'End-to-end AI commercial films and ongoing monthly content.',
-    delivery: 'Priority Turnaround',
+    name: 'ELITE PLAN',
+    price: '₹23,999',
+    period: '/ MONTH',
+    headline: 'Where Creativity Meets Brand Excellence.',
+    subtitle: 'Your Complete Brand Experience',
     features: [
-      'Flagship AI Commercial brand film',
-      'Monthly AI Creative & Commercial Reels',
-      'Custom sound design & editorial cut',
-      'Creative direction & strategy calls',
+      'ReelCraft Signature – 12 professionally edited Reels',
+      'Creative Canvas Plus – 8 premium static/carousel creatives',
+      'StoryFlow Plus – 20 engaging Instagram Stories',
+      'Cinematic Ad Films – 2 premium commercial videos',
+      'Brand Vision – Advanced monthly content strategy',
+      'Concept Studio – Exclusive creative concepts',
+      'ScriptLab Pro – Professional scripting and storyboarding',
+      'CinemaGrade – Premium video editing and colour grading',
+      'Community Connect Plus – Community management',
+      'Smart Scheduling – Content planning and publishing',
+      'Priority Production – Priority content delivery',
+      'Brand Insights – Monthly performance analysis',
     ],
-    ctaText: 'Book Discovery Call',
+    footnote:
+      'No physical shoot · Commercial videos made using client-provided footage/assets or an agreed production method.',
+    footerNote: 'Perfect for ambitious brands seeking a premium digital identity.',
+    ctaText: 'Choose Elite Plan',
   },
 ];
 
