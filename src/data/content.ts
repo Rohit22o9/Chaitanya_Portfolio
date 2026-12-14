@@ -1,14 +1,19 @@
-export interface ReelItem {
+export interface ReelClip {
+  id: string;
+  label: string;
+  src: string;
+  poster: string;
+}
+
+export interface ReelSectionItem {
   id: string;
   number: string;
   title: string;
   category: string;
   description: string;
-  src: string;
-  poster: string;
   durationLabel: string;
-  aspect: 'portrait' | 'landscape';
   highlights: string[];
+  clips: ReelClip[];
 }
 
 export interface ProductShootItem {
@@ -71,19 +76,24 @@ export interface PlanItem {
   highlighted?: boolean;
 }
 
-export const REELS_DATA: ReelItem[] = [
+export const REELS_DATA: ReelSectionItem[] = [
   {
     id: 'ai-commercials',
     number: '01',
-    title: 'AI Commercials',
+    title: 'AI Cinematic Commercials',
     category: 'Cinematic Brand Film',
     description:
       'Full-scale cinematic brand commercials crafted with AI direction, hyper-real lighting, and editorial pacing.',
-    src: './media/ai-commercials.mp4',
-    poster: './media/ai-commercials-poster.jpg',
     durationLabel: 'Commercial Cut',
-    aspect: 'portrait',
     highlights: ['4K AI Direction', 'Brand Storytelling', 'Sound Design'],
+    clips: [
+      {
+        id: 'commercial-1',
+        label: 'Reel 01',
+        src: './media/ai-commercials.mp4',
+        poster: './media/ai-commercials-poster.jpg',
+      },
+    ],
   },
   {
     id: 'ai-commercial-reel',
@@ -92,37 +102,40 @@ export const REELS_DATA: ReelItem[] = [
     category: 'High-Impact Short-Form Ad',
     description:
       'Scroll-stopping commercial reels engineered for social feeds, product launches, and paid ad conversion.',
-    src: './media/ai-commercial-reel.mp4',
-    poster: './media/ai-commercial-reel-poster.jpg',
     durationLabel: 'Ad Reel',
-    aspect: 'portrait',
     highlights: ['Hook-First Pacing', 'Product Consistency', 'Ad Ready'],
+    clips: [
+      {
+        id: 'commercial-reel-1',
+        label: 'Reel 01',
+        src: './media/ai-commercial-reel.mp4',
+        poster: './media/ai-commercial-reel-poster.jpg',
+      },
+    ],
   },
   {
     id: 'ai-creative-reels',
     number: '03',
-    title: 'AI Creative Reels — Vol. 1',
+    title: 'AI Creative Reels',
     category: 'Trend-Driven Visual Story',
     description:
       'Imaginative, surreal, and trend-driven visual storytelling that keeps your brand unforgettable.',
-    src: './media/ai-creative-reels.mp4',
-    poster: './media/ai-creative-reels-poster.jpg',
-    durationLabel: 'Creative Reel',
-    aspect: 'portrait',
+    durationLabel: 'Creative Reels',
     highlights: ['Viral Aesthetics', 'Dynamic Transitions', 'Zero Studio Needed'],
-  },
-  {
-    id: 'ai-creative-reels-2',
-    number: '04',
-    title: 'AI Creative Reels — Vol. 2',
-    category: 'Trend-Driven Visual Story',
-    description:
-      'Dynamic AI-directed creative reel blending bold visual transitions and luxury brand aesthetics.',
-    src: './media/ai-creative-reel-2.mp4',
-    poster: './media/ai-creative-reel-2-poster.jpg',
-    durationLabel: 'Creative Reel 2',
-    aspect: 'portrait',
-    highlights: ['AI Direction', 'Scroll-Stopping Motion', 'Zero Studio Needed'],
+    clips: [
+      {
+        id: 'creative-reel-1',
+        label: 'Reel 01',
+        src: './media/ai-creative-reels.mp4',
+        poster: './media/ai-creative-reels-poster.jpg',
+      },
+      {
+        id: 'creative-reel-2',
+        label: 'Reel 02',
+        src: './media/ai-creative-reel-2.mp4',
+        poster: './media/ai-creative-reel-2-poster.jpg',
+      },
+    ],
   },
 ];
 

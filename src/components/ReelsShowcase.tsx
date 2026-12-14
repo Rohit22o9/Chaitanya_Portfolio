@@ -1,22 +1,43 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Expand, Film, Pause, Play, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Expand,
+  Film,
+  Pause,
+  Play,
+  Sparkles,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { REELS_DATA, ReelItem } from '../data/content';
+import { REELS_DATA, ReelSectionItem } from '../data/content';
 
-const CATEGORIES = ['All Reels', 'Cinematic Brand Film', 'High-Impact Short-Form Ad', 'Trend-Driven Visual Story'];
+const CATEGORIES = [
+  'All Reels',
+  'Cinematic Brand Film',
+  'High-Impact Short-Form Ad',
+  'Trend-Driven Visual Story',
+];
 
 function ReelCard({
-  reel,
+  section,
   index,
   onExpand,
 }: {
-  reel: ReelItem;
+  section: ReelSectionItem;
   index: number;
-  onExpand: (reel: ReelItem) => void;
+  onExpand: (section: ReelSectionItem, clipIdx: number) => void;
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [clipIndex, setClipIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
+
+  const clips = section.clips;
+  const activeClip = clips[clipIndex] || clips[0];
+  const hasMultiple = clips.length > 1;
 
   useEffect(() => {
     const video = videoRef.current;
@@ -39,7 +60,7 @@ function ReelCard({
 
     observer.observe(video);
     return () => observer.disconnect();
-  }, []);
+  }, [activeClip.src]);
 
   const togglePlay = () => {
     const video = videoRef.current;
@@ -61,6 +82,16 @@ function ReelCard({
     setIsMuted(video.muted);
   };
 
+  const prevClip = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setClipIndex((prev) => (prev - 1 + clips.length) % clips.length);
+  };
+
+  const nextClip = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setClipIndex((prev) => (prev + 1) % clips.length);
+  };
+
   return (
     <motion.div
       layout
@@ -71,8 +102,6 @@ function ReelCard({
       whileHover={{ y: -8 }}
       className="group relative flex flex-col rounded-3xl glass-panel glass-panel-hover p-3 sm:p-4 overflow-hidden"
     >
-      {/* Animated Gold Shimmer Sweep on Hover */}
-      <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-[#D4AF37]/10 to-transparent z-20" />
       {/* Video Container */}
       <div
         onClick={togglePlay}
@@ -80,9 +109,11 @@ function ReelCard({
         className="relative aspect-[9/15] w-full rounded-2xl overflow-hidden bg-black cursor-pointer"
       >
         <video
+          key={activeClip.src}
           ref={videoRef}
-          src={reel.src}
-          poster={reel.poster}
+          src={activeClip.src}
+          poster={activeClip.poster}
+          autoPlay
           loop
           muted={isMuted}
           playsInline
@@ -96,7 +127,7 @@ function ReelCard({
         {/* Top Bar */}
         <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
           <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[11px] font-medium tracking-wider uppercase text-amber-200">
-            {reel.number} • {reel.durationLabel}
+            {section.number} • {section.durationLabel}
           </span>
 
           <div className="flex items-center gap-2">
@@ -112,7 +143,7 @@ function ReelCard({
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                onExpand(reel);
+                onExpand(section, clipIndex);
               }}
               aria-label="Watch in cinema mode"
               className="w-8 h-8 rounded-full bg-black/60 backdrop-blur-md border border-white/15 flex items-center justify-center text-white hover:bg-[#D4AF37] hover:border-[#D4AF37] transition-colors cursor-pointer"
@@ -133,10 +164,32 @@ function ReelCard({
           </div>
         </div>
 
+        {/* Left/Right Overlay Switcher if this section has multiple reels */}
+        {hasMultiple && (
+          <>
+            <button
+              type="button"
+              onClick={prevClip}
+              aria-label="Previous reel in section"
+              className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/65 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-[#D4AF37] hover:text-black transition-colors cursor-pointer z-10"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={nextClip}
+              aria-label="Next reel in section"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/65 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-[#D4AF37] hover:text-black transition-colors cursor-pointer z-10"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </>
+        )}
+
         {/* Bottom Overlay Info */}
         <div className="absolute bottom-3.5 left-3.5 right-3.5 pointer-events-none">
-          <div className="flex flex-wrap gap-1.5 mb-2">
-            {reel.highlights.map((tag) => (
+          <div className="flex flex-wrap gap-1.5">
+            {section.highlights.map((tag) => (
               <span
                 key={tag}
                 className="px-2 py-0.5 rounded-md bg-white/10 backdrop-blur-md text-[10px] text-zinc-200 border border-white/10"
@@ -151,23 +204,55 @@ function ReelCard({
       {/* Card Footer */}
       <div className="pt-4 pb-1 px-1 flex flex-col flex-1 justify-between">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">
-            {reel.category}
-          </p>
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#D4AF37] font-semibold">
+              {section.category}
+            </p>
+            {hasMultiple && (
+              <span className="text-[11px] font-mono text-amber-200">
+                {clipIndex + 1} / {clips.length} Reels
+              </span>
+            )}
+          </div>
           <h3 className="font-[var(--font-display)] text-xl font-bold text-white mt-1">
-            {reel.title}
+            {section.title}
           </h3>
-          <p className="text-sm text-zinc-400 mt-1.5 leading-relaxed">{reel.description}</p>
+          <p className="text-sm text-zinc-400 mt-1.5 leading-relaxed">{section.description}</p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onExpand(reel)}
-          className="mt-4 w-full py-2.5 rounded-xl bg-white/5 hover:bg-[#D4AF37]/15 border border-white/10 hover:border-[#D4AF37]/50 text-xs font-semibold tracking-wider uppercase text-zinc-200 hover:text-white transition-all flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <Film className="w-3.5 h-3.5 text-[#D4AF37]" />
-          Watch Fullscreen with Audio
-        </button>
+        {/* In-Section Reel Switcher Pills (when section has 2+ reels) */}
+        <div className="mt-4 space-y-2.5">
+          {hasMultiple && (
+            <div className="flex items-center gap-2">
+              {clips.map((clip, cIdx) => {
+                const active = cIdx === clipIndex;
+                return (
+                  <button
+                    key={clip.id}
+                    type="button"
+                    onClick={() => setClipIndex(cIdx)}
+                    className={`flex-1 py-1.5 rounded-lg text-[11px] font-semibold tracking-wider uppercase border transition-all cursor-pointer ${
+                      active
+                        ? 'bg-[#D4AF37]/20 border-[#D4AF37]/60 text-amber-200'
+                        : 'bg-white/[0.03] border-white/10 text-zinc-400 hover:text-white'
+                    }`}
+                  >
+                    {clip.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={() => onExpand(section, clipIndex)}
+            className="w-full py-2.5 rounded-xl bg-white/5 hover:bg-[#D4AF37]/15 border border-white/10 hover:border-[#D4AF37]/50 text-xs font-semibold tracking-wider uppercase text-zinc-200 hover:text-white transition-all flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <Film className="w-3.5 h-3.5 text-[#D4AF37]" />
+            Watch Fullscreen with Audio
+          </button>
+        </div>
       </div>
     </motion.div>
   );
@@ -175,12 +260,18 @@ function ReelCard({
 
 export function ReelsShowcase() {
   const [selectedCategory, setSelectedCategory] = useState('All Reels');
-  const [activeReel, setActiveReel] = useState<ReelItem | null>(null);
+  const [lightboxState, setLightboxState] = useState<{
+    section: ReelSectionItem;
+    clipIdx: number;
+  } | null>(null);
 
-  const filteredReels =
+  const filteredSections =
     selectedCategory === 'All Reels'
       ? REELS_DATA
       : REELS_DATA.filter((r) => r.category === selectedCategory);
+
+  const activeClip =
+    lightboxState && lightboxState.section.clips[lightboxState.clipIdx];
 
   return (
     <section id="work" className="relative py-24 sm:py-32 px-4 sm:px-6 z-10">
@@ -204,7 +295,7 @@ export function ReelsShowcase() {
           </div>
 
           <p className="text-sm sm:text-base text-zinc-400 max-w-md leading-relaxed">
-            Explore our latest AI-produced commercials and reels. Tap any reel to toggle sound or
+            Explore our 3 signature production categories. Switch between reels inside each card or
             launch Cinema Mode.
           </p>
         </motion.div>
@@ -235,24 +326,29 @@ export function ReelsShowcase() {
           })}
         </div>
 
-        {/* Reels Grid */}
-        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        {/* 3-Section Reels Grid */}
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           <AnimatePresence mode="popLayout">
-            {filteredReels.map((reel, idx) => (
-              <ReelCard key={reel.id} reel={reel} index={idx} onExpand={setActiveReel} />
+            {filteredSections.map((section, idx) => (
+              <ReelCard
+                key={section.id}
+                section={section}
+                index={idx}
+                onExpand={(sec, clipIdx) => setLightboxState({ section: sec, clipIdx })}
+              />
             ))}
           </AnimatePresence>
         </motion.div>
       </div>
 
-      {/* Cinema Mode Lightbox Modal */}
+      {/* Cinema Mode Lightbox Modal with In-Section Reel Switcher */}
       <AnimatePresence>
-        {activeReel && (
+        {lightboxState && activeClip && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setActiveReel(null)}
+            onClick={() => setLightboxState(null)}
             className="fixed inset-0 z-50 bg-black/90 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6"
           >
             <motion.div
@@ -266,15 +362,18 @@ export function ReelsShowcase() {
               <div className="flex items-center justify-between gap-4 mb-4">
                 <div>
                   <span className="text-[11px] uppercase tracking-[0.22em] text-[#D4AF37] font-semibold">
-                    {activeReel.category}
+                    {lightboxState.section.category}
                   </span>
                   <h3 className="font-[var(--font-display)] text-xl sm:text-2xl font-bold text-white">
-                    {activeReel.title}
+                    {lightboxState.section.title}
+                    {lightboxState.section.clips.length > 1
+                      ? ` — ${activeClip.label}`
+                      : ''}
                   </h3>
                 </div>
                 <button
                   type="button"
-                  onClick={() => setActiveReel(null)}
+                  onClick={() => setLightboxState(null)}
                   aria-label="Close Cinema Mode"
                   className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors cursor-pointer"
                 >
@@ -284,8 +383,9 @@ export function ReelsShowcase() {
 
               <div className="relative rounded-2xl overflow-hidden bg-black max-h-[65vh] sm:max-h-[70vh] flex items-center justify-center">
                 <video
-                  src={activeReel.src}
-                  poster={activeReel.poster}
+                  key={activeClip.src}
+                  src={activeClip.src}
+                  poster={activeClip.poster}
                   controls
                   autoPlay
                   playsInline
@@ -293,7 +393,31 @@ export function ReelsShowcase() {
                 />
               </div>
 
-              <p className="text-sm text-zinc-300 mt-4 leading-relaxed">{activeReel.description}</p>
+              {/* Reel Switcher inside Cinema Modal when section has multiple reels */}
+              {lightboxState.section.clips.length > 1 && (
+                <div className="flex items-center justify-center gap-2 mt-4">
+                  {lightboxState.section.clips.map((clip, cIdx) => (
+                    <button
+                      key={clip.id}
+                      type="button"
+                      onClick={() =>
+                        setLightboxState({ ...lightboxState, clipIdx: cIdx })
+                      }
+                      className={`px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider border transition-all cursor-pointer ${
+                        cIdx === lightboxState.clipIdx
+                          ? 'bg-[#D4AF37] text-black border-[#D4AF37]'
+                          : 'bg-white/5 text-zinc-300 border-white/15 hover:border-[#D4AF37]/50'
+                      }`}
+                    >
+                      {clip.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <p className="text-sm text-zinc-300 mt-4 leading-relaxed">
+                {lightboxState.section.description}
+              </p>
             </motion.div>
           </motion.div>
         )}
