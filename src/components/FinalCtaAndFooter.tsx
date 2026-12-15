@@ -29,7 +29,7 @@ const SOCIAL_LINKS = [
   },
   {
     label: 'Email',
-    href: 'mailto:hello@ascendraaistudio.com',
+    href: 'mailto:heyascendracreative@gmail.com',
     icon: Mail,
     external: false,
   },
