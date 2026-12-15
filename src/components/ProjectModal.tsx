@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, Loader2, MessageCircle, Send, Sparkles, X } from 'lucide-react';
+import { CheckCircle2, MessageCircle, Sparkles, X } from 'lucide-react';
 import { FormEvent, useEffect, useState } from 'react';
 
 interface ProjectModalProps {
@@ -8,59 +8,38 @@ interface ProjectModalProps {
   onClose: () => void;
 }
 
-const TARGET_EMAIL = 'heyascendracreative@gmail.com';
+const WHATSAPP_NUMBER = '917666601251';
 
 export function ProjectModal({ isOpen, initialPreset, onClose }: ProjectModalProps) {
   const [brandName, setBrandName] = useState('');
   const [contactInfo, setContactInfo] = useState('');
   const [service, setService] = useState(initialPreset || 'Free Sample Concept');
   const [notes, setNotes] = useState('');
-  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
     if (initialPreset) {
       setService(initialPreset);
     }
     setSubmitted(false);
-    setErrorMsg(null);
   }, [initialPreset, isOpen]);
 
-  const handleSubmit = async (e: FormEvent) => {
+  const buildWhatsAppUrl = () => {
+    const lines = [
+      '*New Inquiry — ASCENDRA AI STUDIO*',
+      `*Brand / Company:* ${brandName.trim() || 'Not specified'}`,
+      `*Contact:* ${contactInfo.trim() || 'Not specified'}`,
+      `*Interested In:* ${service}`,
+      `*Creative Vision:* ${notes.trim() || 'Not specified'}`,
+    ];
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    setSubmitting(true);
-    setErrorMsg(null);
-
-    try {
-      const response = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          _subject: `New Inquiry: ${service} — ${brandName || 'ASCENDRA Lead'}`,
-          _template: 'table',
-          brandName,
-          contactInfo,
-          service,
-          notes: notes || 'No additional notes provided.',
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error('Failed to send');
-      }
-
-      setSubmitted(true);
-    } catch {
-      setErrorMsg(
-        `Could not send automatically. Please email ${TARGET_EMAIL} or use WhatsApp below.`
-      );
-    } finally {
-      setSubmitting(false);
-    }
+    const url = buildWhatsAppUrl();
+    window.open(url, '_blank', 'noopener,noreferrer');
+    setSubmitted(true);
   };
 
   return (
@@ -101,21 +80,32 @@ export function ProjectModal({ isOpen, initialPreset, onClose }: ProjectModalPro
                   <CheckCircle2 className="w-8 h-8" />
                 </motion.div>
                 <h3 className="font-[var(--font-display)] text-2xl font-bold text-white mb-2">
-                  Brief Sent to Our Studio!
+                  Ready in WhatsApp!
                 </h3>
                 <p className="text-sm text-zinc-400 max-w-sm mx-auto leading-relaxed mb-6">
-                  Thank you, <span className="text-white font-medium">{brandName || 'Creator'}</span>
-                  . Your request has been emailed to{' '}
-                  <span className="text-[#D4AF37]">{TARGET_EMAIL}</span> and we&apos;ll reach out
-                  via <span className="text-white">{contactInfo}</span> shortly.
+                  Your message for{' '}
+                  <span className="text-white font-medium">{brandName || 'your brand'}</span> has
+                  been prepared for <span className="text-[#D4AF37]">+91 76666 01251</span>. Just hit
+                  send in WhatsApp!
                 </p>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-[#D4AF37] text-white text-sm font-semibold cursor-pointer"
-                >
-                  Back to Portfolio
-                </button>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <a
+                    href={buildWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-[#D4AF37] text-white text-sm font-semibold inline-flex items-center justify-center gap-2"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    Open WhatsApp Again
+                  </a>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-200 text-sm font-semibold cursor-pointer"
+                  >
+                    Back to Portfolio
+                  </button>
+                </div>
               </div>
             ) : (
               <>
@@ -128,7 +118,7 @@ export function ProjectModal({ isOpen, initialPreset, onClose }: ProjectModalPro
                     Bring Your Brand Vision to Life
                   </h3>
                   <p className="text-sm text-zinc-400 mt-1">
-                    Request a free sample concept or start your next AI commercial campaign.
+                    Fill in your details and send directly to our studio on WhatsApp.
                   </p>
                 </div>
 
@@ -193,45 +183,15 @@ export function ProjectModal({ isOpen, initialPreset, onClose }: ProjectModalPro
                     />
                   </div>
 
-                  {errorMsg && (
-                    <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/30 rounded-xl px-3.5 py-2.5">
-                      {errorMsg}
-                    </p>
-                  )}
-
                   <motion.button
-                    whileHover={{ scale: submitting ? 1 : 1.01 }}
-                    whileTap={{ scale: submitting ? 1 : 0.99 }}
+                    whileHover={{ scale: 1.01 }}
+                    whileTap={{ scale: 0.99 }}
                     type="submit"
-                    disabled={submitting}
-                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-600 to-[#D4AF37] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#D4AF37]/25 cursor-pointer disabled:opacity-60"
+                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-600 to-[#D4AF37] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#D4AF37]/25 cursor-pointer"
                   >
-                    {submitting ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        Sending...
-                      </>
-                    ) : (
-                      <>
-                        <Send className="w-4 h-4" />
-                        Submit Request
-                      </>
-                    )}
+                    <MessageCircle className="w-4 h-4" />
+                    Send Directly on WhatsApp (+91 76666 01251)
                   </motion.button>
-
-                  <a
-                    href={`https://wa.me/917666601251?text=${encodeURIComponent(
-                      `Hi ASCENDRA AI STUDIO! I'm interested in ${service}${
-                        brandName ? ` for ${brandName}` : ''
-                      }.${notes ? ` Details: ${notes}` : ''}`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#D4AF37]/45 text-zinc-200 hover:text-white text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition-colors"
-                  >
-                    <MessageCircle className="w-4 h-4 text-[#D4AF37]" />
-                    Or Send Directly on WhatsApp (+91 76666 01251)
-                  </a>
                 </form>
               </>
             )}
